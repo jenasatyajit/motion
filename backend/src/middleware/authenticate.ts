@@ -52,11 +52,14 @@ export const authenticate = async (
         const { data: { user }, error } = await supabaseAdmin.auth.getUser(token);
 
         if (error || !user) {
+            console.error('❌ Auth Verification Failed:', error?.message);
             return res.status(401).json({
                 error: 'Unauthorized',
                 message: error?.message || 'Invalid session.',
             });
         }
+
+        console.log('✅ Auth Successful for user:', user.email);
 
         // Attach user to request
         req.user = {
@@ -67,10 +70,10 @@ export const authenticate = async (
 
         next();
     } catch (err: any) {
-        console.error('Auth Middleware Exception:', err.message);
+        console.error('❌ Auth Middleware EXCEPTION:', err);
         return res.status(500).json({
             error: 'Internal Server Error',
-            message: 'Authentication failed.',
+            message: err.message || 'Authentication failed.',
         });
     }
 };

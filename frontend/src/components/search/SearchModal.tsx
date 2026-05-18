@@ -3,13 +3,13 @@ import { useNavigate } from 'react-router-dom';
 import { Search, FileText } from 'lucide-react';
 import Fuse from 'fuse.js';
 import { cn } from '@/lib/utils';
-import { usePageStore } from '@/stores/usePageStore';
 import { useUIStore } from '@/stores/useUIStore';
+import { usePages } from '@/hooks/usePages';
 import { getBreadcrumbPath } from '@/lib/treeUtils';
 
 export function SearchModal() {
     const navigate = useNavigate();
-    const { pages } = usePageStore();
+    const { pages } = usePages();
     const { searchOpen, closeSearch } = useUIStore();
     const inputRef = useRef<HTMLInputElement>(null);
     const [query, setQuery] = useState('');
@@ -123,6 +123,7 @@ export function SearchModal() {
                                 pages.map((p) => ({
                                     id: p.id,
                                     parent_id: p.parent_id,
+                                    project_id: p.project_id,
                                     title: p.title,
                                     emoji_icon: p.emoji_icon,
                                 })),
@@ -136,7 +137,7 @@ export function SearchModal() {
                                         'flex w-full items-center gap-3 px-4 py-2 text-left text-sm transition-colors',
                                         index === selectedIndex
                                             ? 'bg-accent text-accent-foreground'
-                                            : 'text-foreground hover:bg-accent/60'
+                                            : 'text-foreground hover:bg-accent hover:text-accent-foreground'
                                     )}
                                     onClick={() => handleSelect(page.id)}
                                     onMouseEnter={() => setSelectedIndex(index)}
